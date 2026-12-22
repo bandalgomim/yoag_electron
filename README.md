@@ -1,0 +1,40 @@
+# yoag_electron
+
+yoag 데스크톱 앱의 껍데기입니다. 창을 만들고 `yoag_frontend`(React) 화면을 띄웁니다.
+Electron 45 + TypeScript 7, 패키지 매니저는 bun입니다.
+
+## 실행 (개발)
+
+터미널 3개에서 순서대로 켭니다.
+
+1. 백엔드: `yoag_backend/README.md` 참고 (`http://127.0.0.1:8000`)
+2. 프론트: `yoag_frontend`에서 `bun run dev` (`http://localhost:5173`)
+3. Electron:
+
+```powershell
+$env:electron_config_cache = 'D:\config\electron-cache'  # 처음 한 번: 본체를 받을 때만 필요
+bun install
+bun run dev
+```
+
+| 명령 | 하는 일 |
+| --- | --- |
+| `bun run dev` | 빌드 후 앱 창 실행 |
+| `bun run build` | 타입 검사 + `src/main.ts` → `dist/main.js` |
+| `bun run typecheck` | 타입 검사만 |
+| `bun run lint` | oxlint |
+
+- React 코드를 고치면 창에 바로 반영됩니다. `src/main.ts`를 고치면 앱을 껐다 켜야 합니다.
+- Electron 본체는 `bun install`이 아니라 **첫 실행 때** 내려받습니다.
+
+## 구조
+
+- `src/main.ts`: main 프로세스. 창 생성, 새 창·외부 이동 차단, 앱 종료.
+
+## 단계
+
+- [x] 1. 창에 기존 React 화면 표시 (창 버튼은 운영체제 기본 제목 표시줄 사용)
+- [ ] 2. preload: 파일 선택(`window.yoag.pickFile`)
+- [ ] 3. 창 크기 모드 3개 (내용 비율 1440:870)
+- [ ] 4. 빌드한 앱의 백엔드 접속 허용(CORS), Windows 설치 파일
+- [ ] 5. Tailscale 연결, 업로드 API, 맥 빌드
