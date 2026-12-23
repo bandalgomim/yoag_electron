@@ -1,4 +1,5 @@
 import { app, BrowserWindow, dialog } from 'electron'
+import { keepBackendInformed } from './presence'
 
 /** The React dev server (yoag_frontend, `bun run dev`). The backend's CORS allows this origin. */
 const DEV_URL = 'http://localhost:5173'
@@ -59,6 +60,7 @@ app.on('window-all-closed', () => {
 })
 
 void app.whenReady().then(async () => {
+  keepBackendInformed()
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) void createWindow()
   })
