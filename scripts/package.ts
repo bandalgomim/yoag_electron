@@ -1,4 +1,5 @@
-// bun run package: the Windows app in release/yoag-win32-x64/yoag.exe. Close yoag first.
+// bun run package: the Windows app in release/yoag-win32-x64/yoag.exe. Close yoag first, or build it
+// beside the running one with `bun run package release-new` and swap the folders later.
 import { packager } from '@electron/packager'
 import path from 'node:path'
 
@@ -7,7 +8,7 @@ const KEEP = ['', '/package.json', '/dist', '/dist/main.js', '/assets', '/assets
 
 const [folder] = await packager({
   dir: root,
-  out: path.join(root, 'release'),
+  out: path.join(root, process.argv[2] ?? 'release'),
   name: 'yoag',
   platform: 'win32',
   arch: 'x64',

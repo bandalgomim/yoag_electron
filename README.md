@@ -14,9 +14,9 @@ Electron 45 + TypeScript 7, 패키지 매니저는 bun입니다.
 
 | 고친 것 | 반영하는 법 |
 | --- | --- |
-| 백엔드 | 앱을 완전히 끄고 다시 켜기 |
-| 화면 | `yoag_frontend`에서 `bun run build`, 그다음 앱에서 Ctrl+R |
-| Electron | 앱을 완전히 끄고 여기서 `bun run package` |
+| 백엔드 | `yoag_backend`에서 `.venv/Scripts/python.exe scripts/release.py`, 그다음 앱의 `Обновить yoag` 버튼 |
+| 화면 | `yoag_frontend`에서 `bun run build`, 그다음 앱의 `Обновить yoag` 버튼(또는 Ctrl+R) |
+| Electron | 앱을 완전히 끄고 여기서 `bun run package`(켜 둔 채 만들려면 `bun run package release-new`, 끈 뒤 폴더를 바꿈) |
 
 ## 맥북·아이패드 (Tailscale)
 
