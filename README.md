@@ -21,10 +21,10 @@ Electron 45 + TypeScript 7, 패키지 매니저는 bun입니다.
 ## 맥북·아이패드 (Tailscale)
 
 ```powershell
-tailscale serve --bg --http=80 http://127.0.0.1:8000   # 한 번만. 끄기: tailscale serve --http=80 off
+tailscale serve --bg --https=443 http://127.0.0.1:8000   # 한 번만. 끄기: tailscale serve --https=443 off
 ```
 
-같은 Tailscale 계정의 기기에서 `http://<이 PC 이름>`을 엽니다. 백엔드는 127.0.0.1만 듣고, `yoag_backend/.env`의 `YOAG_TAILSCALE_USER`와 같은 계정만 들여보냅니다(`yoag/core/access.py`).
+먼저 Tailscale 관리 페이지의 DNS에서 HTTPS Certificates를 켜야 합니다. 같은 Tailscale 계정의 기기에서 `https://<이 PC 이름>.<tailnet>.ts.net`(전체 이름)을 엽니다. 백엔드는 127.0.0.1만 듣고, `yoag_backend/.env`의 `YOAG_TAILSCALE_USER`와 같은 계정만 들여보냅니다(`yoag/core/access.py`).
 
 ## 실행 (개발)
 

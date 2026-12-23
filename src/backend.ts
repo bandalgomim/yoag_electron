@@ -99,7 +99,8 @@ export function tailscaleAddress(): Promise<string | null> {
         if (error) return done(null)
         const web = (JSON.parse(out) as { Web?: Record<string, { Handlers?: Record<string, { Proxy?: string }> }> }).Web ?? {}
         const port = new URL(BACKEND_URL).port
-        const found = Object.entries(web).find(([, site]) => site.Handlers?.['/']?.Proxy?.endsWith(`:${port}`))
+        const ours = Object.entries(web).filter(([, site]) => site.Handlers?.['/']?.Proxy?.endsWith(`:${port}`))
+        const found = ours.find(([name]) => name.endsWith(':443')) ?? ours[0] // https first
         if (!found) return done(null)
         const [host = '', at] = found[0].split(':')
         done(at === '443' ? `https://${host}` : at === '80' ? `http://${host}` : `http://${host}:${at}`)
