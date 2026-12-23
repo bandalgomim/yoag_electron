@@ -4,8 +4,7 @@
  *  It lives in the main process, not in the page, so a reload of the page does not break it.
  *  The backend's side is `yoag_backend/src/yoag/features/system/presence.py`. */
 
-/** Where the backend runs. On another computer: its Tailscale address. */
-const BACKEND_URL = process.env.YOAG_BACKEND_URL || 'http://127.0.0.1:8000'
+import { BACKEND_URL } from './config'
 
 const SPEAK_MS = 5_000 // the backend takes 20 s of silence for "gone"
 const SILENCE_MS = 15_000 // no answer for this long: the connection is dead (sleep, lost network)

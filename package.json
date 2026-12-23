@@ -7,10 +7,12 @@
   "scripts": {
     "dev": "bun run build && bun run --bun electron .",
     "build": "bun run typecheck && bun build src/main.ts --outdir dist --target node --format cjs --external electron",
+    "package": "bun run build && bun scripts/package.ts",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint src"
   },
   "devDependencies": {
+    "@electron/packager": "20.3.1",
     "@types/node": "^26.6.12",
     "electron": "^45.8.2",
     "oxlint": "^1.99.0",
